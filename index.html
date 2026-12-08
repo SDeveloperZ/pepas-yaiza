@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galletitas Artesanales</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2040%2040%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M20%202.5c3%200%204.6%201.6%207.2%202.4%202.7.9%205%20.6%206.6%202.9%201.6%202.2.8%204.5%201.6%207.1.8%202.6%202.6%204.2%202.6%207.1s-1.8%204.5-2.6%207.1c-.8%202.6%200%204.9-1.6%207.1-1.6%202.3-3.9%202-6.6%202.9-2.6.8-4.2%202.4-7.2%202.4s-4.6-1.6-7.2-2.4c-2.7-.9-5-.6-6.6-2.9-1.6-2.2-.8-4.5-1.6-7.1C3.8%2026.6%202%2025%202%2022s1.8-4.5%202.6-7.1c.8-2.6%200-4.9%201.6-7.1%201.6-2.3%203.9-2%206.6-2.9C15.4%204.1%2017%202.5%2020%202.5z%22%20fill%3D%22%23f3c566%22%20stroke%3D%22%23c98d2e%22%20stroke-width%3D%221.6%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2213%22%20r%3D%22.9%22%20fill%3D%22%23c98d2e%22/%3E%3Ccircle%20cx%3D%2229%22%20cy%3D%2212%22%20r%3D%22.9%22%20fill%3D%22%23c98d2e%22/%3E%3Ccircle%20cx%3D%2231%22%20cy%3D%2227%22%20r%3D%22.9%22%20fill%3D%22%23c98d2e%22/%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2228%22%20r%3D%22.9%22%20fill%3D%22%23c98d2e%22/%3E%3Cpath%20d%3D%22M20%2011.6c3.4-.2%206.9%201.4%208%204.6%201.2%203.4-.2%207.6-3.3%209.4-3%201.8-7.4%201.5-9.9-.9-2.6-2.4-3-6.6-1.1-9.5%201.3-2.1%203.6-3.5%206.3-3.6z%22%20fill%3D%22%238c1a1f%22/%3E%3Cpath%20d%3D%22M20%2012.4c3-.1%206%201.3%206.9%204%201%202.9-.2%206.4-2.8%207.9-2.6%201.5-6.3%201.2-8.4-.8-2.2-2-2.5-5.6-.9-8%201.1-1.8%203-3%205.2-3.1z%22%20fill%3D%22%23c0302c%22/%3E%3Cpath%20d%3D%22M15.8%2015.6c1-1.6%202.6-2.3%204.3-2.3%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.5%22%20stroke-width%3D%221.3%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<meta name="claude:search" content="Tienda online de galletitas, pepas, scones, talitas, crackers y alfajores con carrito de compras. El cliente elige productos y cantidades, ve el total y envía el pedido armado por WhatsApp; paga en efectivo al retirar. Catálogo con fotos, filtros por categoría y buscador, estilo tienda de barrio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Satisfy&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálida, de almacén de barrio, simple de usar desde el celular.
+   IDEA: la bandeja de pepas: cada producto es un "tupper" que se suma al pedido.
+   PICTURE: mosaico de fotos reales de las bandejas en el hero.
+   COLOUR and TYPE: rojo membrillo dominante, manteca de soporte, verde avena como acento; Outfit + Inter.
+   LAYOUT: hero a todo ancho, chips de categoría, grilla de productos, barra de pedido fija abajo. */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#17110f);--card:light-dark(#fff,#221a17);--ink:light-dark(#2a1b16,#f6ece6);--mute:light-dark(#7a645b,#bba79e);--line:light-dark(#efe3da,#3a2d28);--red:#9e1f1a;--red2:light-dark(#9e1f1a,#e0645d);--butter:#ffd36b;--oat:light-dark(#3f6b3a,#9fd08f);--oatbg:light-dark(#eaf3e3,#263322)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--red);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.logo{font:800 21px Outfit,sans-serif;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none}
+.pepa{width:34px;height:34px;flex:none;filter:drop-shadow(0 2px 3px #0004)}
+.top nav{margin-left:auto;display:flex;gap:6px}
+.top nav a{color:#fff;text-decoration:none;font-weight:500;padding:8px 10px;border-radius:8px}
+.top nav a:hover{background:#ffffff22}
+.logo,.top nav a{white-space:nowrap}
+@media(max-width:600px){.top nav .hide-s{display:none}.logo{font-size:18px}}
+.hero{background:var(--red);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(24px,4vw,56px)}
+.hero h1{font-size:clamp(34px,5vw,54px);font-weight:800}
+.hero p{font-size:17px;max-width:34em;color:#ffe9df;margin:14px 0 22px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.steps li{background:#ffffff1c;border:1px solid #ffffff33;border-radius:99px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.steps b{color:var(--butter)}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--butter);color:#3a1a0b;font-weight:700;border:0;border-radius:12px;padding:14px 22px;text-decoration:none;font-size:17px}
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,clamp(120px,15vw,190px));gap:10px;transform:rotate(-2deg)}
+.mosaic img{width:100%;height:100%;object-fit:cover;border-radius:16px;box-shadow:0 10px 30px #0005;border:4px solid #fff}
+.mosaic img:first-child{grid-row:span 2}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.mosaic{grid-template-rows:repeat(2,110px);transform:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#catalogo"><svg class="pepa" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c3 0 4.6 1.6 7.2 2.4 2.7.9 5 .6 6.6 2.9 1.6 2.2.8 4.5 1.6 7.1.8 2.6 2.6 4.2 2.6 7.1s-1.8 4.5-2.6 7.1c-.8 2.6 0 4.9-1.6 7.1-1.6 2.3-3.9 2-6.6 2.9-2.6.8-4.2 2.4-7.2 2.4s-4.6-1.6-7.2-2.4c-2.7-.9-5-.6-6.6-2.9-1.6-2.2-.8-4.5-1.6-7.1C3.8 26.6 2 25 2 22s1.8-4.5 2.6-7.1c.8-2.6 0-4.9 1.6-7.1 1.6-2.3 3.9-2 6.6-2.9C15.4 4.1 17 2.5 20 2.5z" fill="#f3c566" stroke="#c98d2e" stroke-width="1.6"/><circle cx="12" cy="13" r=".9" fill="#c98d2e"/><circle cx="29" cy="12" r=".9" fill="#c98d2e"/><circle cx="31" cy="27" r=".9" fill="#c98d2e"/><circle cx="10" cy="28" r=".9" fill="#c98d2e"/><path d="M20 11.6c3.4-.2 6.9 1.4 8 4.6 1.2 3.4-.2 7.6-3.3 9.4-3 1.8-7.4 1.5-9.9-.9-2.6-2.4-3-6.6-1.1-9.5 1.3-2.1 3.6-3.5 6.3-3.6z" fill="#8c1a1f"/><path d="M20 12.4c3-.1 6 1.3 6.9 4 1 2.9-.2 6.4-2.8 7.9-2.6 1.5-6.3 1.2-8.4-.8-2.2-2-2.5-5.6-.9-8 1.1-1.8 3-3 5.2-3.1z" fill="#c0302c"/><path d="M15.8 15.6c1-1.6 2.6-2.3 4.3-2.3" stroke="#fff" stroke-opacity=".5" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg><span data-cfg="nombre">Galletitas Artesanales</span></a>
+  <nav><a href="#catalogo" class="hide-s">Productos</a><a href="#como">Cómo comprar</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Pepas, scones y talitas para pedir en un minuto</h1>
+    <p>Elegí lo que querés, sumá cantidades y mandanos el pedido armado por WhatsApp. Sin pagos online: pagás en mano cuando retirás.</p>
+    <ol class="steps"><li><b>1</b> Elegí</li><li><b>2</b> Enviá por <svg class="wa" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.7 3.3 15.73c0 2.25.6 4.45 1.72 6.38L3.2 28.8l6.86-1.8a12.7 12.7 0 0 0 5.98 1.52h.01c7.03 0 12.74-5.7 12.74-12.74 0-3.4-1.33-6.6-3.73-9A12.65 12.65 0 0 0 16.04 3zm0 23.37h-.01c-1.9 0-3.77-.51-5.4-1.48l-.39-.23-4.07 1.07 1.09-3.97-.25-.41a10.56 10.56 0 0 1-1.62-5.62c0-5.84 4.76-10.6 10.61-10.6 2.83 0 5.49 1.1 7.5 3.11a10.53 10.53 0 0 1 3.1 7.5c0 5.85-4.76 10.63-10.56 10.63zm5.82-7.94c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.72.16-.21.32-.82 1.04-1 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.43 5.43 4.81.76.33 1.35.52 1.81.67.76.24 1.46.21 2 .13.61-.09 1.89-.77 2.15-1.52.27-.74.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg>WhatsApp</li><li><b>3</b> Retirá y pagá</li></ol>
+    <a class="cta" href="#catalogo">Ver productos ↓</a>
+  </div>
+  <div class="mosaic" aria-hidden="true">
+    <img src="img/ic-membrillo-avena-2.webp" alt=""><img src="img/membrillo-choco-2.webp" alt=""><img src="img/frutilla-2.webp" alt=""><img src="img/ic-durazno-2.webp" alt=""><img src="img/ic-scones-queso-2.webp" alt="">
+  </div>
+</div></section>
+
+<style>
+.bar{position:sticky;top:60px;z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:10px;align-items:center;padding-block:10px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 420px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 16px;font-weight:500;font-size:15px;min-height:44px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{flex:1 1 220px;max-width:340px;display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px}
+.search input{border:0;background:none;outline:none;font-size:16px;padding:11px 6px;width:100%}
+.view{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.view button{border:0;background:var(--card);padding:0 14px;min-height:44px;font-size:14px;font-weight:600}
+.view button[aria-pressed=true]{background:var(--oatbg);color:var(--oat)}
+@media(max-width:600px){.bar{top:60px}.search{max-width:none}}
+</style>
+<div class="bar" id="catalogo"><div class="wrap">
+  <div class="chips" id="chips" role="toolbar" aria-label="Categorías"></div>
+  <label class="search"><span aria-hidden="true">🔍︎</span><input id="q" type="search" placeholder="Buscar: membrillo, chía, queso…" aria-label="Buscar productos"></label>
+  <div class="view" role="group" aria-label="Vista"><button id="vGrid" aria-pressed="true">Fotos</button><button id="vList" aria-pressed="false">Lista</button></div>
+</div></div>
+
+<style>
+.cat{padding-top:28px}
+.cat h2{font-size:clamp(24px,3vw,32px);font-weight:800;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cat h2 small{font:500 15px Inter,sans-serif;color:var(--mute)}
+.cat .desc{color:var(--mute);margin:6px 0 16px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s}
+.card.in{box-shadow:0 0 0 2px var(--red2)}
+.ph{position:relative;background:var(--line);border:0;padding:0;display:block;width:100%}
+.ph img{width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;display:block}
+.list .ph img{aspect-ratio:auto;height:100%}
+.ph .n{position:absolute;right:8px;bottom:8px;background:#000a;color:#fff;font-size:12px;border-radius:99px;padding:2px 9px}
+.badge{position:absolute;left:8px;top:8px;background:var(--red);color:#fff;font:700 13px Outfit,sans-serif;border-radius:99px;padding:3px 10px}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.brand{font-size:12.5px;color:var(--mute);font-weight:600}
+.base{margin:2px 0 0;font-size:13.5px;line-height:1.3;color:var(--mute)}
+.card h3{font:400 27px/1.05 Satisfy,cursive;color:light-dark(var(--c),color-mix(in srgb,var(--c) 50%,#fff));margin-top:2px}
+.brand{text-transform:none;letter-spacing:.02em}
+.list .base{display:none}.list .card h3{font:700 17px Outfit,sans-serif;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tags{margin-top:2px}.tags span{font-size:12.5px;font-weight:600;background:var(--oatbg);color:var(--oat);border-radius:99px;padding:2px 9px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
+.price{font:800 22px Outfit,sans-serif;white-space:nowrap}
+.price small{font:500 13px Inter;color:var(--mute);margin-left:4px}
+.add{border:0;background:var(--red);color:#fff;font-weight:700;border-radius:12px;min-height:44px;padding:0 18px}
+.qty{display:flex;align-items:center;border:2px solid var(--red2);border-radius:12px;overflow:hidden}
+.qty button{border:0;background:none;width:40px;height:40px;font-size:22px;font-weight:700;color:var(--red2)}
+.qty output{min-width:26px;text-align:center;font-weight:700}
+/* vista lista */
+.list .grid{grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.list .card{flex-direction:row;align-items:center;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+.list .card.in{background:light-dark(#fff3ee,#2c1d19)}
+.list .ph{width:64px;height:64px;flex:none;aspect-ratio:auto;margin:8px 0 8px 10px;border-radius:10px;overflow:hidden}
+.list .ph .n,.list .badge,.list .tags{display:none}
+.list .body{flex-direction:row;align-items:center;flex-wrap:wrap;padding:10px 12px;gap:4px 12px}
+.list .body>div:first-child{flex:1 1 200px}
+
+.list .row{margin:0;padding:0}
+.list .price{font-size:18px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.body{padding:10px}.card h3{font-size:23px}.base{font-size:12.5px}.price{font-size:18px}.row{flex-wrap:wrap}.add,.qty{width:100%;justify-content:space-between}.tags span:nth-child(n+3){display:none}.list .add,.list .qty{width:auto}}
+.empty{padding:40px 0;color:var(--mute);text-align:center;display:none}
+</style>
+<main class="wrap" id="cat"></main>
+<p class="empty wrap" id="empty">No encontramos productos con esa búsqueda.</p>
+
+<style>
+.how{background:var(--oatbg);margin-top:48px}
+.how .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:20px}
+.how h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+.how h3{font-size:19px;margin-bottom:6px;color:var(--oat)}
+.how p{margin:0;color:var(--ink)}
+.foot{background:var(--red);color:#ffe9df;font-size:14px}
+.foot .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.foot a{color:#fff}
+.wa{width:1.25em;height:1.25em;vertical-align:-.25em;margin-right:.35em;flex:none}
+.steps .wa{color:#7be59a}.how h3 .wa{color:#1f8f4e}
+.wabtn{display:inline-flex;align-items:center;background:#25d366;color:#08351a!important;font-weight:700;text-decoration:none;border-radius:99px;padding:10px 18px;min-height:44px}
+.wabtn:hover{background:#3be07a}
+.foot .wrap{align-items:center}
+</style>
+<section class="how" id="como"><div class="wrap" style="padding-block:clamp(28px,4vw,56px)">
+  <h2>Cómo comprar</h2>
+  <div class="cols">
+    <div><h3>1. Armá tu pedido</h3><p>Tocá “Agregar” en cada producto y elegí cuántos querés. El total se va sumando abajo.</p></div>
+    <div><h3>2. Mandalo por <svg class="wa" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.7 3.3 15.73c0 2.25.6 4.45 1.72 6.38L3.2 28.8l6.86-1.8a12.7 12.7 0 0 0 5.98 1.52h.01c7.03 0 12.74-5.7 12.74-12.74 0-3.4-1.33-6.6-3.73-9A12.65 12.65 0 0 0 16.04 3zm0 23.37h-.01c-1.9 0-3.77-.51-5.4-1.48l-.39-.23-4.07 1.07 1.09-3.97-.25-.41a10.56 10.56 0 0 1-1.62-5.62c0-5.84 4.76-10.6 10.61-10.6 2.83 0 5.49 1.1 7.5 3.11a10.53 10.53 0 0 1 3.1 7.5c0 5.85-4.76 10.63-10.56 10.63zm5.82-7.94c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.72.16-.21.32-.82 1.04-1 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.43 5.43 4.81.76.33 1.35.52 1.81.67.76.24 1.46.21 2 .13.61-.09 1.89-.77 2.15-1.52.27-.74.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg>WhatsApp</h3><p>Completá tu nombre y cuándo pasás a buscar. Se abre WhatsApp con el pedido ya escrito: solo tocás enviar.</p></div>
+    <div><h3>3. Retirá y pagá en mano</h3><p>Te confirmamos por WhatsApp. Pagás cuando retirás: <span data-cfg="retiro">a coordinar</span>.</p></div>
+  </div>
+</div></section>
+<footer class="foot"><div class="wrap">
+  <span>© <span id="yr"></span> <span data-cfg="nombre">Galletitas Artesanales</span> · Precios sujetos a cambio sin previo aviso.</span>
+  <a class="wabtn" id="waTxt" href="#" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.7 3.3 15.73c0 2.25.6 4.45 1.72 6.38L3.2 28.8l6.86-1.8a12.7 12.7 0 0 0 5.98 1.52h.01c7.03 0 12.74-5.7 12.74-12.74 0-3.4-1.33-6.6-3.73-9A12.65 12.65 0 0 0 16.04 3zm0 23.37h-.01c-1.9 0-3.77-.51-5.4-1.48l-.39-.23-4.07 1.07 1.09-3.97-.25-.41a10.56 10.56 0 0 1-1.62-5.62c0-5.84 4.76-10.6 10.61-10.6 2.83 0 5.49 1.1 7.5 3.11a10.53 10.53 0 0 1 3.1 7.5c0 5.85-4.76 10.63-10.56 10.63zm5.82-7.94c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.72.16-.21.32-.82 1.04-1 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.43 5.43 4.81.76.33 1.35.52 1.81.67.76.24 1.46.21 2 .13.61-.09 1.89-.77 2.15-1.52.27-.74.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg>Enviar mensaje</a>
+</div></footer>
+
+<style>
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);pointer-events:none}
+.cartbar button{pointer-events:auto;width:100%;max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;border-radius:16px;background:#1f8f4e;color:#fff;font-weight:700;font-size:17px;padding:14px 18px;box-shadow:0 8px 24px #0004;transform:translateY(130%);transition:transform .25s}
+.cartbar.on button{transform:none}
+.cartbar .ct{background:#fff;color:#1f8f4e;border-radius:99px;padding:1px 10px;margin-right:6px}
+.dlg{position:fixed;inset:0;z-index:40;display:none}
+.dlg.on{display:block}
+.dlg .shade{position:absolute;inset:0;background:#0007}
+.panel{position:absolute;right:0;top:0;bottom:0;width:min(460px,100%);background:var(--bg);display:flex;flex-direction:column;box-shadow:-10px 0 40px #0005}
+.panel header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.panel h2{font-size:24px;font-weight:800}
+.x{border:0;background:var(--line);border-radius:10px;width:44px;height:44px;font-size:20px}
+.items{overflow-y:auto;flex:1;padding:6px 18px}
+.it{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.it img{width:52px;height:52px;border-radius:10px;object-fit:cover}
+.it b{display:block;font-size:15px;line-height:1.25}
+.it small{color:var(--mute)}
+.it .qty button{width:34px;height:34px;font-size:19px}
+.form{padding:12px 18px;display:grid;gap:10px;border-top:1px solid var(--line)}
+.form label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.form input,.form textarea{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:11px 12px;font-size:16px;font-weight:400}
+.form textarea{resize:vertical;min-height:60px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font:800 24px Outfit,sans-serif}
+.note{font-size:13.5px;color:var(--mute);margin:0}
+.send{border:0;background:#1f8f4e;color:#fff;font-weight:700;font-size:17px;border-radius:14px;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.send[aria-disabled=true]{opacity:.5;pointer-events:none}
+.clear{border:0;background:none;color:var(--mute);text-decoration:underline;font-size:14px;justify-self:center;min-height:36px}
+.err{color:var(--red2);font-size:13.5px;margin:0;display:none}
+.zoom .panel{left:0;right:0;margin:auto;top:5vh;bottom:auto;width:min(620px,94vw);border-radius:18px;overflow:hidden;max-height:90vh}
+.zoom .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.zoom .gal img{flex:none;width:100%;scroll-snap-align:center;max-height:70vh;object-fit:contain;background:#000}
+</style>
+<div class="cartbar" id="cartbar"><button id="openCart" aria-label="Ver mi pedido"><span><span class="ct" id="ctN">0</span>Ver mi pedido</span><span id="ctT">$0</span></button></div>
+
+<div class="dlg" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartH"><div class="shade" data-close></div>
+  <div class="panel">
+    <header><h2 id="cartH">Tu pedido</h2><button class="x" data-close aria-label="Cerrar">✕</button></header>
+    <div class="items" id="items"></div>
+    <div class="form">
+      <div class="tot"><span>Total</span><span id="tot">$0</span></div>
+      <label>Tu nombre<input id="fName" autocomplete="name" placeholder="Ej: Laura"></label>
+      <label>¿Cuándo pasás a retirar?<input id="fWhen" placeholder="Ej: jueves a la tarde"></label>
+      <label>Comentarios (opcional)<textarea id="fNote" placeholder="Algo que tengamos que saber"></textarea></label>
+      <p class="err" id="err">Poné tu nombre para enviar el pedido.</p>
+      <a class="send" id="send" href="#" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.7 3.3 15.73c0 2.25.6 4.45 1.72 6.38L3.2 28.8l6.86-1.8a12.7 12.7 0 0 0 5.98 1.52h.01c7.03 0 12.74-5.7 12.74-12.74 0-3.4-1.33-6.6-3.73-9A12.65 12.65 0 0 0 16.04 3zm0 23.37h-.01c-1.9 0-3.77-.51-5.4-1.48l-.39-.23-4.07 1.07 1.09-3.97-.25-.41a10.56 10.56 0 0 1-1.62-5.62c0-5.84 4.76-10.6 10.61-10.6 2.83 0 5.49 1.1 7.5 3.11a10.53 10.53 0 0 1 3.1 7.5c0 5.85-4.76 10.63-10.56 10.63zm5.82-7.94c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.72.16-.21.32-.82 1.04-1 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.43 5.43 4.81.76.33 1.35.52 1.81.67.76.24 1.46.21 2 .13.61-.09 1.89-.77 2.15-1.52.27-.74.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg>Enviar pedido por WhatsApp</a>
+      <p class="note">💵 Pagás en efectivo al retirar el pedido, en mano. Te confirmamos disponibilidad por WhatsApp.</p>
+      <button class="clear" id="clear">Vaciar pedido</button>
+    </div>
+  </div>
+</div>
+
+<div class="dlg zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Fotos del producto"><div class="shade" data-close></div>
+  <div class="panel"><header><h2 id="zT" style="font-size:19px"></h2><button class="x" data-close aria-label="Cerrar">✕</button></header><div class="gal" id="zG"></div></div>
+</div>
+
+<script>
+{
+/* ====== CONFIGURACIÓN: cambiá estos datos ====== */
+const CONFIG={
+  nombre:"Galletitas Artesanales",        // nombre del emprendimiento
+  whatsapp:"5491137860967",               // número con código país, sin + ni espacios (549 + área + número)
+  retiro:"a coordinar por WhatsApp"       // dirección / horario de retiro
+};
+/* ====== PRODUCTOS (precio en pesos) ====== */
+const CATS=[
+ {id:"yaiza",n:"Pepas Yaiza",d:"Pepas artesanales rellenas, en bandeja."},
+ {id:"cuoco",n:"Pepas Il Cuoco",d:"Pepas artesanales en bandeja de 250 g."},
+ {id:"scones",n:"Scones",d:"Para el mate o la merienda."},
+ {id:"saladas",n:"Talitas y crackers",d:"Galletitas artesanales saladas Farid, 150 g."},
+ {id:"alfajores",n:"Alfajores y merengadas",d:"Alfajores J. Hosber rellenos con dulce de leche."}
+];
+const P=[
+ ["pepas-membrillo", "yaiza", "Pepas Yaiza", "Galletitas sabor vainilla con dulce de membrillo", "Galletitas sabor vainilla con", "Dulce de membrillo", ["Sabor vainilla"], 2582, "", ["membrillo"]],
+ ["pepas-batata", "yaiza", "Pepas Yaiza", "Galletitas sabor vainilla con dulce de batata", "Galletitas sabor vainilla con", "Dulce de batata", ["Sabor vainilla"], 2582, "", ["batata"]],
+ ["pepas-arandanos", "yaiza", "Pepas Yaiza", "Galletitas sabor vainilla con dulce de arándanos", "Galletitas sabor vainilla con", "Dulce de arándanos", ["Sabor vainilla"], 2985, "", ["arandanos"]],
+ ["pepas-arandanos-chia", "yaiza", "Pepas Yaiza", "Galletitas integrales con semillas de chía y dulce de arándanos", "Galletitas integrales con semillas de chía y", "Dulce de arándanos", ["Integral", "Chía"], 2985, "", ["arandanos-chia"]],
+ ["pepas-frutos-bosque", "yaiza", "Pepas Yaiza", "Galletitas de algarroba y avena con dulce de frutos del bosque", "Galletitas de algarroba y avena con dulce de", "Frutos del bosque", ["Algarroba", "Avena"], 2985, "", ["frutos-bosque"]],
+ ["pepas-frutilla", "yaiza", "Pepas Yaiza", "Galletitas sabor vainilla con dulce de frutilla", "Galletitas sabor vainilla con", "Dulce de frutilla", ["Sabor vainilla"], 2985, "", ["frutilla", "frutilla-2"]],
+ ["pepas-higo", "yaiza", "Pepas Yaiza", "Galletitas integrales con semillas de chía y dulce de higo", "Galletitas integrales con semillas de chía y", "Dulce de higo", ["Integral", "Chía"], 2985, "", ["higo"]],
+ ["pepas-membrillo-choco", "yaiza", "Pepas Yaiza", "Galletitas sabor vainilla con filigranas de chocolate y dulce de membrillo", "Galletitas sabor vainilla con filigranas de chocolate y", "Dulce de membrillo", ["Chocolate", "Sabor vainilla"], 2985, "180 g", ["membrillo-choco", "membrillo-choco-2"]],
+ ["ic-membrillo-avena", "cuoco", "Il Cuoco", "Pepas de avena e integral con dulce de membrillo y semillas de sésamo y lino", "Pepas de avena e integral con", "Dulce de membrillo", ["Avena", "Integral", "Sésamo y lino"], 2985, "250 g", ["ic-membrillo-avena", "ic-membrillo-avena-2"]],
+ ["ic-membrillo-algarroba", "cuoco", "Il Cuoco", "Pepas de avena y algarroba con dulce de membrillo", "Pepas de avena y algarroba con", "Dulce de membrillo", ["Avena", "Algarroba"], 2985, "250 g", ["ic-membrillo-algarroba", "ic-membrillo-algarroba-2"]],
+ ["ic-durazno", "cuoco", "Il Cuoco", "Pepas artesanales de harina integral y algarroba con mermelada de duraznos", "Pepas artesanales de harina integral y algarroba con", "Mermelada de duraznos", ["Integral", "Algarroba"], 2985, "250 g", ["ic-durazno", "ic-durazno-2"]],
+ ["ic-naranja", "cuoco", "Il Cuoco", "Pepas integrales de cacao y algarroba con naranja", "Pepas integrales de cacao y algarroba con", "Naranja", ["Integral", "Cacao", "Algarroba"], 3580, "250 g", ["ic-naranja"]],
+ ["scones-mani", "scones", "Farid", "Scones de maní y avena sabor vainilla con pasas de uva", "Galletitas sabor vainilla con pasas de uva", "Scones de maní y avena", ["Maní", "Avena", "Pasas de uva"], 2582, "200 g", ["scones-mani"]],
+ ["ic-scones-queso", "scones", "Il Cuoco", "Scones de queso reggianito", "Scones de", "Queso reggianito", ["Salado"], 3280, "250 g", ["ic-scones-queso", "ic-scones-queso-2"]],
+ ["talitas-clasicas", "saladas", "Farid", "Talitas clásicas", "Talitas", "Clásicas", ["Artesanal", "Salado"], 1642, "150 g", ["talitas-clasicas"]],
+ ["talitas-provenzal", "saladas", "Farid", "Talitas con provenzal", "Talitas", "Con provenzal", ["Artesanal", "Ajo y perejil"], 1642, "150 g", ["talitas-provenzal"]],
+ ["talitas-fugazzeta", "saladas", "Farid", "Talitas sabor fugazzeta", "Talitas", "Sabor fugazzeta", ["Artesanal", "Cebolla"], 1642, "150 g", ["talitas-fugazzeta"]],
+ ["talitas-semillas", "saladas", "Farid", "Talitas con semillas, avena y centeno", "Talitas", "Con semillas, avena y centeno", ["Semillas", "Avena", "Centeno"], 1642, "150 g", ["talitas-semillas"]],
+ ["crackers-maiz", "saladas", "Farid", "Crackers con harina de maíz", "Crackers", "Con harina de maíz", ["Artesanal", "Maíz"], 1791, "150 g", ["crackers-maiz"]],
+ ["crackers-chia", "saladas", "Farid", "Crackers con semillas de chía, lino y sésamo", "Crackers con semillas de", "Chía, lino y sésamo", ["Chía", "Lino", "Sésamo"], 1791, "150 g", ["crackers-chia"]],
+ ["crackers-queso", "saladas", "Farid", "Crackers con queso reggianito", "Crackers con", "Queso reggianito", ["Artesanal", "Queso"], 1791, "150 g", ["crackers-queso"]],
+ ["crackers-picantitas", "saladas", "Farid", "Picantitas", "Crackers", "Picantitas", ["Picante", "Para picadas"], 1791, "150 g", ["crackers-picantitas"]],
+ ["alfajor-negro", "alfajores", "J. Hosber", "Alfajores de chocolate rellenos con dulce de leche", "Alfajores rellenos con dulce de leche", "Chocolate", ["Dulce de leche"], 3100, "190 g", ["alfajor-negro"]],
+ ["alfajor-blanco", "alfajores", "J. Hosber", "Alfajores de chocolate blanco rellenos con dulce de leche", "Alfajores rellenos con dulce de leche", "Chocolate blanco", ["Dulce de leche"], 3100, "190 g", ["alfajor-blanco"]],
+ ["alfajor-mixto", "alfajores", "J. Hosber", "Alfajores mixtos rellenos con dulce de leche", "Alfajores rellenos con dulce de leche", "Mixtos", ["Dulce de leche", "Negro y blanco"], 3100, "190 g", ["alfajor-mixto"]],
+ ["alfajor-maicena", "alfajores", "J. Hosber", "Alfajores de maicena rellenos con dulce de leche", "Alfajores rellenos con dulce de leche", "Maicena", ["Dulce de leche", "Coco"], 3100, "210 g", ["alfajor-maicena"]],
+ ["merengadas", "alfajores", "J. Hosber", "Merengadas sabor frutilla", "Galletitas sabor frutilla", "Merengadas", ["Frutilla", "Coco"], 3045, "195 g", ["merengadas"]]
+].map(([id,cat,brand,name,base,title,tags,price,w,img])=>({id,cat,brand,name,base,title,tags,price,w,img}));
+
+const COLOR={"pepas-membrillo":"#c3282e","pepas-batata":"#cf5a22","pepas-arandanos":"#3d2c85","pepas-arandanos-chia":"#4b2a73","pepas-frutos-bosque":"#c2185b","pepas-frutilla":"#d62842","pepas-higo":"#4e6b26","pepas-membrillo-choco":"#a77b1c","ic-membrillo-avena":"#8a2434","ic-membrillo-algarroba":"#6e2a3e","ic-durazno":"#c8641c","ic-naranja":"#d27410","scones-mani":"#c4692a","ic-scones-queso":"#8c6d2c","talitas-clasicas":"#c62f2a","talitas-provenzal":"#3f7a2a","talitas-fugazzeta":"#8a5526","talitas-semillas":"#24406e","crackers-maiz":"#b8502a","crackers-chia":"#4f8f2a","crackers-queso":"#c98608","crackers-picantitas":"#c0362c","alfajor-negro":"#5a3320","alfajor-blanco":"#9a7442","alfajor-mixto":"#b3202f","alfajor-maicena":"#d4532a","merengadas":"#d4437a"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+n.toLocaleString("es-AR");
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+let cart={},cat="all",q="",list=false;
+try{cart=JSON.parse(localStorage.getItem("gs-cart")||"{}");for(const k in cart)if(!byId[k])delete cart[k];
+  const f=JSON.parse(localStorage.getItem("gs-form")||"{}");$("#fName").value=f.n||"";$("#fWhen").value=f.w||"";list=localStorage.getItem("gs-view")==="list"}catch(e){}
+const save=()=>{try{localStorage.setItem("gs-cart",JSON.stringify(cart));localStorage.setItem("gs-form",JSON.stringify({n:$("#fName").value,w:$("#fWhen").value}))}catch(e){}};
+
+document.querySelectorAll("[data-cfg]").forEach(e=>e.textContent=CONFIG[e.dataset.cfg]);
+document.title=CONFIG.nombre;$("#yr").textContent=new Date().getFullYear();
+$("#waTxt").href="https://wa.me/"+CONFIG.whatsapp;
+
+$("#chips").innerHTML=[{id:"all",n:"Todo"},...CATS].map(c=>`<button class="chip" data-cat="${c.id}" aria-pressed="${c.id===cat}">${esc(c.n)}</button>`).join("");
+
+const qtyCtl=(id,n)=>`<div class="qty"><button data-dec="${id}" aria-label="Quitar uno">−</button><output>${n}</output><button data-inc="${id}" aria-label="Agregar uno">+</button></div>`;
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function render(){
+  const nq=norm(q.trim());let shown=0;
+  $("#cat").classList.toggle("list",list);
+  $("#cat").innerHTML=CATS.filter(c=>cat==="all"||c.id===cat).map(c=>{
+    const items=P.filter(p=>p.cat===c.id&&(!nq||norm(p.name+" "+p.title+" "+p.brand+" "+p.tags.join(" ")).includes(nq)));
+    if(!items.length)return"";shown+=items.length;
+    return `<section class="cat"><h2>${esc(c.n)} <small>${items.length} producto${items.length>1?"s":""}</small></h2><p class="desc">${esc(c.d)}</p><div class="grid">${items.map(p=>{const n=cart[p.id]||0;return `
+    <article class="card${n?" in":""}">
+      <button class="ph" data-zoom="${p.id}" aria-label="Ver fotos de ${esc(p.name)}"><img loading="lazy" src="img/${p.img[0]}.webp" alt="${esc(p.name)}">${n?`<span class="badge">${n} en el pedido</span>`:""}${p.img.length>1?`<span class="n">${p.img.length} fotos</span>`:""}</button>
+      <div class="body"><div><div class="brand">${esc(p.brand)}${p.w?" · "+esc(p.w):""}</div><p class="base">${esc(p.base)}</p><h3 style="--c:${COLOR[p.id]||"#9e1f1a"}">${esc(p.title)}</h3></div>
+        <div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+                <div class="row"><span class="price">${money(p.price)}</span>${n?qtyCtl(p.id,n):`<button class="add" data-inc="${p.id}">Agregar</button>`}</div>
+      </div></article>`}).join("")}</div></section>`}).join("");
+  $("#empty").style.display=shown?"none":"block";
+  renderCart();
+}
+function renderCart(){
+  const ids=Object.keys(cart).filter(k=>cart[k]>0);
+  const units=ids.reduce((a,k)=>a+cart[k],0),total=ids.reduce((a,k)=>a+cart[k]*byId[k].price,0);
+  $("#ctN").textContent=units;$("#ctT").textContent=money(total);$("#tot").textContent=money(total);
+  $("#cartbar").classList.toggle("on",units>0);
+  $("#items").innerHTML=ids.length?ids.map(k=>{const p=byId[k];return `<div class="it"><img src="img/${p.img[0]}.webp" alt=""><div><b>${esc(p.name)}</b><small>${esc(p.brand)} · ${money(p.price)} c/u · <strong>${money(p.price*cart[k])}</strong></small></div>${qtyCtl(k,cart[k])}</div>`}).join(""):`<p class="note" style="padding:24px 0">Todavía no agregaste productos.</p>`;
+  const name=$("#fName").value.trim();
+  $("#send").setAttribute("aria-disabled",String(!units));
+  $("#send").href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(msg(ids,total,name));
+}
+function msg(ids,total,name){
+  const lines=ids.map(k=>`• ${cart[k]} x ${byId[k].name} (${byId[k].brand}) — ${money(byId[k].price*cart[k])}`);
+  const when=$("#fWhen").value.trim(),note=$("#fNote").value.trim();
+  return `¡Hola! Quiero hacer este pedido:\n\n${lines.join("\n")}\n\n*Total: ${money(total)}*\n\nNombre: ${name||"-"}`+(when?`\nRetiro: ${when}`:"")+(note?`\nComentarios: ${note}`:"")+`\n\nPago en efectivo al retirar. ¡Gracias!`;
+}
+function change(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];save();render()}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,a,[data-close]");if(!t)return;
+  if(t.dataset.inc)change(t.dataset.inc,1);
+  else if(t.dataset.dec)change(t.dataset.dec,-1);
+  else if(t.dataset.cat){cat=t.dataset.cat;document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===t));render();$("#catalogo").scrollIntoView({block:"start"})}
+  else if(t.dataset.zoom){const p=byId[t.dataset.zoom];$("#zT").textContent=p.name+" — "+money(p.price);$("#zG").innerHTML=p.img.map(i=>`<img src="img/${i}.webp" alt="${esc(p.name)}">`).join("");$("#zoom").classList.add("on")}
+  else if(t.hasAttribute("data-close"))t.closest(".dlg").classList.remove("on");
+  else if(t.id==="openCart"){$("#cart").classList.add("on");$("#cart .x").focus()}
+  else if(t.id==="clear"){cart={};save();render()}
+  else if(t.id==="send"&&!$("#fName").value.trim()){e.preventDefault();$("#err").style.display="block";$("#fName").focus()}
+  else if(t.id==="vGrid"||t.id==="vList"){list=t.id==="vList";$("#vGrid").setAttribute("aria-pressed",!list);$("#vList").setAttribute("aria-pressed",list);try{localStorage.setItem("gs-view",list?"list":"grid")}catch(e){}render()}
+});
+["#fName","#fWhen","#fNote"].forEach(s=>$(s).addEventListener("input",()=>{$("#err").style.display="none";save();renderCart()}));
+$("#q").addEventListener("input",e=>{q=e.target.value;render()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".dlg.on").forEach(d=>d.classList.remove("on"))});
+$("#vGrid").setAttribute("aria-pressed",!list);$("#vList").setAttribute("aria-pressed",list);
+render();
+}
+</script>
+</body>
+</html>
