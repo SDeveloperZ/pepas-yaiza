@@ -1,6 +1,6 @@
-# Galletitas Artesanales — Web de pedidos por WhatsApp
+# Pepas Yaiza — Web de pedidos por WhatsApp
 
-Tienda online para un emprendimiento de galletitas artesanales que vendía solo por WhatsApp, mandando fotos sueltas y una lista de precios difícil de leer. La web reemplaza ese ida y vuelta: el cliente arma su pedido y lo envía ya escrito al WhatsApp del negocio. El pago es en efectivo al retirar.
+Tienda online para Pepas Yaiza, un emprendimiento de pepas y galletitas artesanales que vendía solo por WhatsApp, mandando fotos sueltas y una lista de precios difícil de leer. La web reemplaza ese ida y vuelta: el cliente arma su pedido y lo envía ya escrito al WhatsApp del negocio. El pago es en efectivo al retirar.
 
 ## Funcionalidades
 
@@ -16,7 +16,7 @@ Tienda online para un emprendimiento de galletitas artesanales que vendía solo 
 
 - HTML, CSS y JavaScript puro, sin frameworks ni build: un solo `index.html` + carpeta `img/`.
 - Imágenes optimizadas en WebP.
-- Deploy estático en Vercel.
+- Deploy estático en Vercel: https://pepas-yaiza.vercel.app
 
 ## Configuración
 
@@ -24,7 +24,7 @@ Al inicio del script en `index.html`:
 
 ```js
 const CONFIG = {
-  nombre: "Galletitas Artesanales",
+  nombre: "Pepas Yaiza",
   whatsapp: "5491137860967",   // 549 + área + número, sin espacios
   retiro: "a coordinar por WhatsApp"
 };
